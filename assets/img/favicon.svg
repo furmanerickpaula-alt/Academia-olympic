@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Academia Olympic">
+  <rect width="64" height="64" rx="14" fill="#ffd43b"/>
+  <path fill="#1436a8" fill-rule="evenodd" transform="translate(32 32) skewX(-7) translate(-32 -32)" d="M32 10c-12.6 0-21 8.8-21 22s8.4 22 21 22 21-8.8 21-22-8.4-22-21-22Zm0 10.6c6.7 0 10.9 4.6 10.9 11.4S38.7 43.4 32 43.4 21.1 38.8 21.1 32 25.3 20.6 32 20.6Z"/>
+  <path d="M14 51.5h36" stroke="#0b0d0c" stroke-width="2.4" stroke-linecap="round" opacity=".22"/>
+</svg>

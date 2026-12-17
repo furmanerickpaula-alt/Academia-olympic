@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Academia Olympic — Contato, CTA, rodapé, WhatsApp e lightbox
+   ========================================================================== */
+
+/* Contato e localização */
+.contact {
+  overflow: hidden; background: #0b0d0c;
+  background-image: radial-gradient(circle at 100% 0%, rgba(45, 91, 255, .13), transparent 36%), radial-gradient(circle at 0% 100%, rgba(255, 212, 59, .08), transparent 32%);
+}
+.contact__grid { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 22px; align-items: stretch; }
+.contact__panel {
+  display: flex; flex-direction: column; gap: 16px; padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid rgba(255, 255, 255, .09); border-radius: 26px; background: #131714;
+}
+.status-card { display: flex; flex-direction: column; gap: 9px; }
+.status-pill--dark { padding: 9px 13px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 999px; background: rgba(255, 255, 255, .045); }
+.status-card p { margin: 0; padding-left: 3px; color: #9ca59a; font-size: .78rem; line-height: 1.5; }
+.contact__rows { display: grid; gap: 10px; }
+.contact-row {
+  display: flex; align-items: center; gap: 13px; padding: 15px 15px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px;
+  background: rgba(255, 255, 255, .035); transition: transform .25s var(--ease), background-color .25s, border-color .25s;
+}
+.contact-row:hover { transform: translateY(-2px); border-color: rgba(255, 212, 59, .34); background: rgba(255, 255, 255, .06); }
+.contact-row__icon {
+  width: 42px; height: 42px; flex: none; display: grid; place-items: center; border: 1px solid rgba(255, 212, 59, .22);
+  border-radius: 13px; background: rgba(255, 212, 59, .09); color: var(--yellow);
+}
+.contact-row__icon .icon { width: 19px; height: 19px; }
+.contact-row__text { flex: 1; min-width: 0; }
+.contact-row__text small { display: block; margin-bottom: 3px; color: #8d978b; font-size: .61rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.contact-row__text strong { display: block; color: var(--white); font-size: .93rem; font-weight: 700; line-height: 1.4; }
+.contact-row__text > span { display: block; margin-top: 2px; color: #9ca59a; font-size: .78rem; line-height: 1.5; }
+.contact-row__arrow { width: 18px; height: 18px; color: #7e887c; transition: color .2s, transform .25s var(--ease); }
+.contact-row:hover .contact-row__arrow { color: var(--yellow); transform: translate(2px, -2px); }
+
+.hours-card { margin-top: auto; padding: 18px 18px 16px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 20px; background: rgba(255, 255, 255, .028); }
+.hours-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.hours-card__head h3 { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--white); font-size: .88rem; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
+.hours-card__head h3 .icon { width: 18px; height: 18px; color: var(--yellow); }
+.hours-card__head > span { color: #8d978b; font-size: .62rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; }
+.hours-list { list-style: none; display: grid; gap: 2px; margin: 0; padding: 0; }
+.hours-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 10px; border-radius: 10px; color: #c2c9bf; font-size: .84rem; line-height: 1.4; }
+.hours-list li strong { color: var(--white); font-weight: 700; white-space: nowrap; }
+.hours-list li.is-today { background: rgba(255, 212, 59, .11); color: var(--yellow); }
+.hours-list li.is-today strong { color: var(--yellow); }
+.hours-list li.is-today span::after {
+  content: 'Hoje'; display: inline-block; margin-left: 7px; padding: 3px 6px; border-radius: 999px;
+  background: var(--yellow); color: var(--ink); font-size: .53rem; font-weight: 800; line-height: 1; letter-spacing: .1em; text-transform: uppercase; vertical-align: 1px;
+}
+.hours-list li.is-closed strong { color: #858f83; font-weight: 600; }
+.hours-card__note { margin: 10px 0 0; padding-top: 12px; border-top: 1px dashed rgba(255, 255, 255, .13); color: #98a195; font-size: .74rem; line-height: 1.6; }
+
+.map-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(255, 255, 255, .09); border-radius: 26px; background: #131714; }
+.map-card__bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; }
+.map-card__title { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.map-card__pin { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--yellow); color: var(--ink); }
+.map-card__pin .icon { width: 19px; height: 19px; }
+.map-card__title strong { display: block; color: var(--white); font-size: .88rem; font-weight: 800; line-height: 1.3; }
+.map-card__title span { display: block; color: #9ca59a; font-size: .74rem; line-height: 1.4; }
+.map-card__frame { position: relative; flex: 1; min-height: 392px; margin: 0 10px; overflow: hidden; border-radius: 18px; background: #1a201c; }
+.map-card__frame::before {
+  content: 'Mapa da Academia Olympic'; position: absolute; inset: 0; display: grid; place-items: center;
+  color: #7f8a7d; font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.map-card__frame iframe { position: relative; z-index: 1; width: 100%; height: 100%; min-height: 392px; border: 0; filter: grayscale(.22) contrast(1.04); }
+.map-card__foot { display: flex; flex-wrap: wrap; gap: 7px 18px; padding: 14px 20px 16px; }
+.map-card__foot span { display: inline-flex; align-items: center; gap: 6px; color: #aab3a7; font-size: .74rem; font-weight: 600; }
+.map-card__foot .icon { width: 15px; height: 15px; color: var(--yellow); }
+
+/* Faixa de chamada final */
+.cta-band { position: relative; overflow: hidden; padding: clamp(56px, 7vw, 88px) 0; background: var(--yellow); color: var(--ink); }
+.cta-band__pattern { position: absolute; inset: 0; background: repeating-linear-gradient(115deg, transparent 0 28px, rgba(11, 13, 12, .05) 28px 29px); pointer-events: none; }
+.cta-band__word {
+  position: absolute; right: -18px; bottom: -58px; pointer-events: none; user-select: none; white-space: nowrap;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(11, 13, 12, .13);
+  font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: clamp(10rem, 24vw, 21rem); line-height: .7; letter-spacing: -.02em; text-transform: uppercase;
+}
+.cta-band__inner { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.cta-band__inner > div:first-child { max-width: 760px; }
+.cta-band .eyebrow { margin-bottom: 16px; }
+.cta-band h2 { margin: 0; color: var(--ink); font-family: var(--font-display); font-weight: 900; font-size: clamp(3rem, 5.6vw, 5.5rem); line-height: .88; letter-spacing: -.008em; text-transform: uppercase; }
+.cta-band h2 em { font-style: italic; color: var(--blue-deep); }
+.cta-band p:not(.eyebrow) { margin: 18px 0 0; max-width: 560px; color: rgba(11, 13, 12, .78); font-size: .98rem; line-height: 1.68; }
+.cta-band__actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; flex: none; }
+.cta-band__phone { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 4px; border-bottom: 1.5px solid rgba(11, 13, 12, .32); color: var(--ink); font-size: 1rem; font-weight: 800; transition: color .2s, border-color .2s; }
+.cta-band__phone .icon { width: 18px; height: 18px; }
+.cta-band__phone:hover { color: var(--blue-deep); border-color: currentColor; }
+
+/* Rodapé */
+.footer { padding-top: clamp(54px, 6vw, 78px); background: #080a09; color: var(--text); border-top: 1px solid rgba(255, 255, 255, .07); }
+.footer__grid { display: grid; grid-template-columns: 1.5fr .8fr 1fr 1.2fr; gap: clamp(28px, 4vw, 62px); padding-bottom: 46px; }
+.footer__brand .brand { margin-bottom: 18px; }
+.footer__brand > p { margin: 0 0 18px; max-width: 320px; color: #9da69a; font-size: .87rem; line-height: 1.72; }
+.footer__badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.footer__badges span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 999px; background: rgba(255, 255, 255, .045); color: #d6dcd3; font-size: .68rem; font-weight: 700; line-height: 1.2; }
+.footer__badges .icon { width: 13px; height: 13px; color: var(--yellow); stroke-width: 2.5; }
+.footer__col h3 { margin: 4px 0 18px; color: var(--yellow); font-size: .7rem; font-weight: 800; line-height: 1.3; letter-spacing: .17em; text-transform: uppercase; }
+.footer__col ul { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.footer__col ul a { color: #b2baae; font-size: .86rem; line-height: 1.5; transition: color .2s; }
+.footer__col ul a:hover { color: var(--white); }
+.footer__hours li { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .82rem; line-height: 1.5; }
+.footer__hours span { color: #9da69a; }
+.footer__hours strong { color: var(--white); font-weight: 600; white-space: nowrap; }
+.footer__col address { display: grid; gap: 13px; font-style: normal; }
+.footer__col address a { display: flex; align-items: flex-start; gap: 10px; color: #b2baae; font-size: .84rem; line-height: 1.65; transition: color .2s; }
+.footer__col address a:hover { color: var(--white); }
+.footer__col address .icon { width: 17px; height: 17px; margin-top: 3px; color: var(--yellow); }
+.footer__col address .icon--whatsapp { color: var(--green); }
+.footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px 22px; flex-wrap: wrap; padding: 20px 0; border-top: 1px solid rgba(255, 255, 255, .08); color: #7f897c; font-size: .75rem; }
+.footer__bottom p { margin: 0; }
+.footer__top { display: inline-flex; align-items: center; gap: 7px; color: #c5ccc1; font-weight: 700; transition: color .2s; }
+.footer__top .icon { width: 15px; height: 15px; }
+.footer__top:hover { color: var(--yellow); }
+
+/* WhatsApp flutuante */
+.whatsapp-float {
+  position: fixed; right: clamp(16px, 2.5vw, 28px); bottom: clamp(16px, 2.5vw, 28px); z-index: 90;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; width: 58px; height: 58px; overflow: hidden;
+  border-radius: 50%; background: var(--green); color: var(--white);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .34); transition: background-color .25s, transform .25s var(--ease), box-shadow .25s;
+}
+.whatsapp-float .icon { width: 29px; height: 29px; position: relative; z-index: 1; }
+.whatsapp-float::before { content: ''; position: absolute; inset: 0; border: 2px solid rgba(37, 211, 102, .62); border-radius: 50%; animation: waPulse 2.4s ease-out infinite; pointer-events: none; }
+.whatsapp-float__label { position: relative; z-index: 1; max-width: 0; overflow: hidden; opacity: 0; white-space: nowrap; font-size: .82rem; font-weight: 800; line-height: 1; transition: max-width .35s var(--ease), opacity .2s; }
+.whatsapp-float:hover { width: auto; padding: 0 20px 0 17px; border-radius: 999px; background: #20c05c; transform: translateY(-2px); }
+.whatsapp-float:hover .whatsapp-float__label { max-width: 150px; opacity: 1; }
+.whatsapp-float:hover::before { border-radius: 999px; animation: none; opacity: 0; }
+@keyframes waPulse { 0% { transform: scale(1); opacity: .8; } 75%, 100% { transform: scale(1.55); opacity: 0; } }
+
+/* Lightbox */
+body.lightbox-open { overflow: hidden; }
+.lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: clamp(14px, 3vw, 34px); opacity: 0; transition: opacity .25s; }
+.lightbox[hidden] { display: none; }
+.lightbox.is-open { opacity: 1; }
+.lightbox__backdrop { position: absolute; inset: 0; background: rgba(5, 7, 6, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.lightbox__dialog { position: relative; z-index: 2; width: min(100%, 1080px); padding-top: 48px; }
+.lightbox__figure { display: flex; flex-direction: column; align-items: center; margin: 0; }
+.lightbox__figure img { width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 168px); border-radius: 18px; background: #111; object-fit: contain; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+.lightbox__figure figcaption { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; padding: 14px 6px 0; color: var(--white); font-size: .88rem; font-weight: 700; }
+.lightbox__figure figcaption small { color: #a7b0a4; font-size: .74rem; font-weight: 600; letter-spacing: .08em; white-space: nowrap; }
+.lightbox__close, .lightbox__nav {
+  display: grid; place-items: center; width: 46px; height: 46px; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .17); border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--white);
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s var(--ease);
+}
+.lightbox__close:hover, .lightbox__nav:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.lightbox__close .icon, .lightbox__nav .icon { width: 21px; height: 21px; }
+.lightbox__close { position: absolute; top: 0; right: 0; }
+.lightbox__nav { position: absolute; top: 44%; z-index: 3; background: rgba(11, 13, 12, .68); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.lightbox__nav--prev { left: 12px; }
+.lightbox__nav--next { right: 12px; }
